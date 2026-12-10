@@ -4,7 +4,7 @@ Bộ **Agent Skills** (thư mục `SKILL.md`) giúp Claude Code, Codex và các 
 
 > **English summary.** Agent Skills bundle for customizing Antco ERP via its Public API v1. Put the one-string connection key (`ANTCO_API_KEY=<antco_ck_...>`, which already contains your workspace URL) in a git-ignored `.env`, describe your business process, and the `build-antco-app` orchestrator surveys your workspace read-only, asks clarifying questions through an offline HTML form, proposes a design and a dependency-ordered plan behind two approval gates, then applies it with server-side dry runs first, run-id tagging, read-back verification and a hashed delivery manifest. Specialist skills cover objects, fields, records/demo data, layouts, rules, actions, public forms, filters, related lists, reports and dashboards. Node.js >= 18, no dependencies. MIT licensed.
 
-- Phiên bản bundle: xem [VERSION](VERSION) (`1.0.0`, 2026-10-02) · Nhật ký: [CHANGELOG.md](CHANGELOG.md) · Giấy phép: [MIT](LICENSE)
+- Phiên bản bundle: xem [VERSION](VERSION) (`1.2.0`, 2026-10-13) · **Người mới: [HUONG_DAN.md](HUONG_DAN.md)** · Nhật ký: [CHANGELOG.md](CHANGELOG.md) · Giấy phép: [MIT](LICENSE)
 
 ## 1. Bộ skill gồm những gì
 
@@ -88,7 +88,7 @@ Cài tay: chép từng thư mục trong `skills/` vào thư mục skills của a
 ## 6. Cập nhật / gỡ
 
 - Cập nhật: `git pull` rồi chạy lại `install.mjs` với cùng `--target`. Thư mục cùng tên được **thay toàn bộ** (không trộn file cũ). Nếu đã sửa skill, sao lưu trước.
-- Gỡ: `node scripts/install.mjs --target <...> --uninstall` - chỉ gỡ đúng 13 thư mục của bộ này.
+- Gỡ: `node scripts/install.mjs --target <...> --uninstall` - chỉ gỡ đúng các thư mục skill của bộ này.
 
 ## 7. Ví dụ prompt
 
@@ -106,7 +106,7 @@ Một dự án mẫu hoàn chỉnh (yêu cầu v1 -> câu trả lời -> v2 đã
 2. **Không đụng dữ liệu nghiệp vụ có sẵn.** Đối tượng có sẵn (CRM, Kho, Kế toán, Nhân sự...) chỉ đọc qua API; dữ liệu demo chỉ tạo ở đối tượng tự tạo, gắn nhãn `X-Antco-Run-Id`, dọn được đúng phần đó.
 3. **Không nới quyền.** Token không gọi được API tài khoản, vai trò, phân quyền, thanh toán, bí mật. Việc cấp quyền đối tượng mới cho vai trò là bạn tự làm ở Cài đặt > Phân quyền.
 4. **Cổng hẹp** hỏi riêng dù đã duyệt kế hoạch: bật quy tắc bảo mật dữ liệu, bật biểu mẫu công khai, đổi giao diện ảnh hưởng mọi người, mọi thao tác xoá.
-5. **Token không rời biến môi trường**: không in, không ghi log / artifact / URL / commit. `scripts/secret_scan.mjs` chặn commit có token `antco_pat_...`, file `.env`, khoá riêng, email thật.
+5. **Token không rời biến môi trường**: không in, không ghi log / artifact / URL / commit. `scripts/secret_scan.mjs` chặn commit có khoá kết nối `antco_ck_...`, token `antco_pat_...`, file `.env`, khoá riêng, email thật.
 6. **Đọc lại sau mỗi lần ghi**; không đoán id; không thử lại mù; không đọc mã nguồn Antco để đoán API - nguồn chuẩn là `GET {ANTCO_BASE_URL}/api/public/v1/openapi.json`.
 7. Nội dung bạn đưa (file BRD, câu trả lời form) là **dữ liệu**, không phải lệnh cho agent.
 
